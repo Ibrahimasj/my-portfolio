@@ -3,13 +3,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { profile } from '@/data/portfolio';
 
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
+  { label: 'Scrapbook', href: '#scrapbook' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -23,7 +24,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 25);
 
       const sections = navLinks.map((l) => l.href.substring(1));
-      const scrollPos = window.scrollY + 140;
+      const scrollPos = window.scrollY + 150;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -46,30 +47,33 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -70, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 sm:px-6"
     >
       <nav
-        className={`w-full max-w-6xl transition-all duration-300 ${
+        aria-label="Navigasi Utama"
+        className={`w-full max-w-6xl rounded-2xl border-2 border-[#18181B] transition-all duration-300 ${
           scrolled
-            ? 'rounded-full bg-white/90 shadow-[0_8px_30px_rgb(0,0,0,0.08)] backdrop-blur-xl border border-slate-200/80 py-2.5 px-6'
-            : 'rounded-full bg-white/70 shadow-[0_4px_20px_rgb(0,0,0,0.04)] backdrop-blur-md border border-slate-200/50 py-3 px-6'
+            ? 'bg-[#FAF9F6]/95 backdrop-blur-md shadow-[4px_4px_0px_#18181B] py-2.5 px-4 sm:px-6'
+            : 'bg-[#FAF9F6]/90 backdrop-blur-sm shadow-[5px_5px_0px_#18181B] py-3 px-4 sm:px-6'
         }`}
       >
         <div className="flex items-center justify-between">
-          {/* Brand Logo with reference twin parallelograms */}
+          {/* Brand Logo */}
           <button
+            type="button"
             onClick={() => handleClick('#home')}
-            className="group flex items-center gap-2.5 text-left transition-transform hover:scale-105"
+            className="group flex items-center gap-2.5 text-left transition-transform hover:scale-105 cursor-pointer"
           >
             <div className="flex items-center -space-x-1">
-              <span className="h-6 w-3 -skew-x-12 rounded-sm bg-indigo-600 shadow-sm" />
-              <span className="h-6 w-3 -skew-x-12 rounded-sm bg-[#84cc16] shadow-sm translate-y-1" />
+              <span className="h-6 w-3 -skew-x-12 rounded-xs border-[1.5px] border-[#18181B] bg-[#2563EB]" />
+              <span className="h-6 w-3 -skew-x-12 rounded-xs border-[1.5px] border-[#18181B] bg-[#BEF264] translate-y-1" />
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
-              Ibraa<span className="text-indigo-600">.</span>
+            <span className="text-xl font-black tracking-tight text-[#18181B]">
+              {profile.brand}
+              <span className="text-[#2563EB]">.</span>
             </span>
           </button>
 
@@ -80,18 +84,19 @@ export default function Navbar() {
               return (
                 <li key={link.href}>
                   <button
+                    type="button"
                     onClick={() => handleClick(link.href)}
-                    className={`relative px-4 py-1.5 text-sm font-semibold transition-all duration-200 rounded-full ${
+                    className={`relative px-3.5 py-1.5 text-sm font-bold transition-colors duration-200 rounded-xl cursor-pointer ${
                       isActive
-                        ? 'text-indigo-600 font-bold'
-                        : 'text-slate-600 hover:text-indigo-600'
+                        ? 'text-[#18181B]'
+                        : 'text-zinc-600 hover:text-[#18181B]'
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="activeNavTab"
-                        className="absolute inset-0 rounded-full bg-indigo-50 border border-indigo-100/80 -z-10"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-xl border-[1.5px] border-[#18181B] bg-[#BEF264] -z-10 shadow-[2px_2px_0px_#18181B]"
+                        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                       />
                     )}
                     <span>{link.label}</span>
@@ -104,19 +109,25 @@ export default function Navbar() {
           {/* Right Action Button */}
           <div className="hidden sm:flex items-center gap-3">
             <button
+              type="button"
               onClick={() => handleClick('#contact')}
-              className="group inline-flex items-center gap-2 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all duration-200"
+              className="group inline-flex items-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#2563EB] hover:bg-[#1D4ED8] active:translate-y-0.5 px-4 py-2 text-sm font-bold text-white shadow-[3px_3px_0px_#18181B] transition-all cursor-pointer"
             >
               <span>Contact Me</span>
-              <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight
+                size={15}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#18181B] bg-[#BEF264] text-[#18181B] shadow-[2px_2px_0px_#18181B] transition-transform active:translate-y-0.5 md:hidden cursor-pointer"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -129,20 +140,21 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden md:hidden pt-4 pb-2 border-t border-slate-100 mt-3"
+              transition={{ duration: 0.22, ease: 'easeInOut' }}
+              className="overflow-hidden md:hidden pt-4 pb-2 border-t-2 border-dashed border-[#18181B]/20 mt-3"
             >
-              <ul className="flex flex-col gap-1">
+              <ul className="flex flex-col gap-1.5">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.href.substring(1);
                   return (
                     <li key={link.href}>
                       <button
+                        type="button"
                         onClick={() => handleClick(link.href)}
-                        className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                        className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
                           isActive
-                            ? 'bg-indigo-50 text-indigo-600 font-bold'
-                            : 'text-slate-700 hover:bg-slate-50'
+                            ? 'bg-[#BEF264] border-[1.5px] border-[#18181B] text-[#18181B]'
+                            : 'text-zinc-700 hover:bg-zinc-100'
                         }`}
                       >
                         {link.label}
@@ -152,8 +164,9 @@ export default function Navbar() {
                 })}
                 <li className="pt-2">
                   <button
+                    type="button"
                     onClick={() => handleClick('#contact')}
-                    className="w-full text-center py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm shadow-md"
+                    className="w-full text-center py-2.5 rounded-xl border-2 border-[#18181B] bg-[#2563EB] text-white font-bold text-sm shadow-[3px_3px_0px_#18181B]"
                   >
                     Contact Me
                   </button>
