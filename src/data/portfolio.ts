@@ -82,7 +82,7 @@ export const tickerItems = [
   'TypeScript',
   'Responsive Design',
   'Database Systems',
-  'Polinela RPL',
+  'Polinela TRPL',
 ];
 
 export const services: ServiceItem[] = [

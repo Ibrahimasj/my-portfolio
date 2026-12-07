@@ -157,7 +157,7 @@ export default function LanyardIdCard() {
                 <span className="font-mono text-[10px] font-bold uppercase text-zinc-500">
                   Major
                 </span>
-                <span className="font-bold text-[#18181B]">D4 RPL • Polinela</span>
+                <span className="font-bold text-[#18181B]">D4 TRPL • Polinela</span>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="font-mono text-[10px] font-bold uppercase text-zinc-500">

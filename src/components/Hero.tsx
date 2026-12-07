@@ -89,7 +89,7 @@ export default function Hero() {
           </span>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#18181B] bg-white px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
-            ZINE VOL. 2026 • POLINELA RPL
+            ZINE VOL. 2026 • POLINELA TRPL
           </span>
         </motion.div>
 
